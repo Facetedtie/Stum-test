@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b17">
+<title>Explore Sri Lanka</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#071b17;color:white;
+ font-family:Arial,sans-serif;padding-bottom:85px
+}
+header{
+ padding:20px;display:flex;justify-content:space-between;
+ align-items:center;background:#0c241d;
+ position:sticky;top:0;z-index:3
+}
+.logo{font-size:19px;font-weight:bold;color:#e6c477}
+.sub{font-size:11px;color:#a8bcb3;margin-top:5px}
+button,select{cursor:pointer}
+.gold{color:#e6c477}
+.hero{
+ margin:15px;height:260px;border-radius:22px;
+ background:linear-gradient(0deg,#071b17,transparent),
+ url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900') center/cover;
+ position:relative
+}
+.heroText{position:absolute;bottom:20px;left:20px}
+.hero h1{font-size:32px;margin:10px 0}
+.btn{
+ border:0;border-radius:25px;padding:12px 18px;
+ background:#e6c477;color:#10251c;font-weight:bold
+}
+.secondary{background:#234238;color:white}
+.search{
+ margin:15px;padding:15px;background:#17352a;
+ border-radius:14px
+}
+input{
+ width:100%;background:transparent;border:0;
+ outline:0;color:white;font-size:15px
+}
+section{padding:12px 17px}
+h2{font-size:20px}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:10px 0}
+.cat{
+ background:#17352a;color:white;border:1px solid #345448;
+ padding:10px 15px;border-radius:25px;white-space:nowrap
+}
+.cat.active{background:#e6c477;color:#10251c}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px
+}
+.card{
+ background:#142f26;border-radius:17px;overflow:hidden;
+ min-width:0
+}
+.card img{
+ width:100%;height:125px;object-fit:cover;background:#29483a
+}
+.info{padding:11px}
+.info h3{margin:2px 0 8px;font-size:16px}
+.info p{font-size:12px;color:#b8c9c0;line-height:1.5}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.smallBtn{
+ padding:9px 11px;border:0;border-radius:20px;
+ background:#e6c477;color:#10251c;font-weight:bold;font-size:12px
+}
+.heart{background:#29483a;color:white;font-size:18px}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ display:flex;justify-content:space-around;
+ background:#10251e;padding:13px 3px;
+ border-top:1px solid #294237;z-index:4
+}
+nav button{
+ background:none;border:0;color:#d1ded7;
+ font-size:12px;line-height:1.6
+}
+nav button.active{color:#e6c477}
+.page{display:none}
+.page.active{display:block}
+#details{
+ display:none;position:fixed;inset:0;z-index:8;
+ background:#071b17;overflow-y:auto;padding:18px
+}
+#details img{
+ width:100%;height:240px;object-fit:cover;border-radius:18px
+}
+#details h1{color:#e6c477}
+#details p{line-height:1.7;color:#d1ded7}
+.tip,.panel{
+ background:#17352a;padding:16px;border-radius:15px;margin:15px 0
+}
+.close{float:right;background:#294438;color:white;border:0;
+ padding:12px 17px;border-radius:25px}
+.empty{text-align:center;padding:35px 10px;color:#a8bcb3}
+footer{text-align:center;padding:20px;color:#9db2a6;font-size:12px}
+a{color:#e6c477}
+select{
+ background:#17352a;color:white;border:1px solid #345448;
+ padding:9px;border-radius:10px
+}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .hero{height:350px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>
+  <div class="logo">EXPLORE SRI LANKA 🇱🇰</div>
+  <div class="sub" id="tagline">Discover the Pearl of the Indian Ocean</div>
+ </div>
+ <select id="language" onchange="changeLanguage()">
+  <option value="en">🇬🇧 EN</option>
+  <option value="si">🇱🇰 සිං</option>
+  <option value="ta">தமிழ்</option>
+ </select>
+</header>
+
+<!-- HOME -->
+<div id="home" class="page active">
+
+ <div class="hero">
+  <div class="heroText">
+   <div class="gold">WELCOME TO SRI LANKA</div>
+   <h1 id="heroTitle">Discover Paradise.</h1>
+   <p id="heroDesc">Explore beautiful places and adventures.</p>
+   <button class="btn" onclick="go('explore')">Explore Now →</button>
+  </div>
+ </div>
+
+ <div class="search">
+  <input id="homeSearch" placeholder="🔍 Search destinations..."
+   oninput="homeSearch()">
+ </div>
+
+ <section>
+  <h2 id="popularTitle">✨ Popular Destinations</h2>
+  <div class="grid" id="homeGrid"></div>
+ </section>
+
+ <section>
+  <h2 id="experienceTitle">🌴 Explore Experiences</h2>
+  <div class="grid">
+   <div class="panel">🚂<h3>Train Journeys</h3>
+    <p>Enjoy scenic railway journeys.</p></div>
+   <div class="panel">🏖️<h3>Beach Holidays</h3>
+    <p>Discover beautiful coastlines.</p></div>
+   <div class="panel">🏛️<h3>Heritage</h3>
+    <p>Discover ancient history.</p></div>
+   <div class="panel">🐘<h3>Wildlife</h3>
+    <p>Explore Sri Lankan nature.</p></div>
+  </div>
+ </section>
+</div>
+
+<!-- EXPLORE -->
+<div id="explore" class="page">
+ <section>
+  <h2 id="exploreTitle">🗺️ Explore Sri Lanka</h2>
+  <div class="search">
+   <input id="search" placeholder="Search a place..."
+    oninput="renderExplore()">
+  </div>
+  <div class="categories" id="categories"></div>
+  <div class="grid" id="exploreGrid"></div>
+ </section>
+</div>
+
+<!-- FAVOURITES -->
+<div id="saved" class="page">
+ <section>
+  <h2 id="savedTitle">❤️ My Favourite Places</h2>
+  <div class="grid" id="savedGrid"></div>
+  <div class="empty" id="empty">
+   <div style="font-size:45px">💚</div>
+   <h3>No Favourite Places Yet</h3>
+   <p>Save your favourite places here.</p>
+  </div>
+ </section>
+</div>
+
+<!-- HOTELS -->
+<div id="travel" class="page">
+ <section>
+  <h2 id="travelTitle">🏨 Travel & Stay</h2>
+  <div class="panel">
+   <h3>🏨 Find Hotels</h3>
+   <p>Search hotels and accommodation in Sri Lanka.</p>
+   <button class="btn" onclick="webSearch('hotels in Sri Lanka')">
+    Find Hotels →
+   </button>
+  </div>
+  <div class="panel">
+   <h3>🍽️ Restaurants</h3>
+   <p>Discover restaurants and local food.</p>
+   <button class="btn" onclick="webSearch('restaurants in Sri Lanka')">
+    Find Restaurants →
+   </button>
+  </div>
+  <div class="panel">
+   <h3>🚆 Train Information</h3>
+   <p>Find Sri Lankan train schedules and travel information.</p>
+   <button class="btn" onclick="webSearch('Sri Lanka Railways official train schedule')">
+    Train Information →
+   </button>
+  </div>
+  <div class="panel">
+   <h3>🚌 Bus Travel</h3>
+   <p>Search bus routes and transport information.</p>
+   <button class="btn" onclick="webSearch('Sri Lanka bus routes information')">
+    Bus Information →
+   </button>
+  </div>
+ </section>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="page">
+ <section>
+  <h2 id="profileTitle">👤 My Profile</h2>
+  <div class="panel">
+   <div style="font-size:55px">🌴</div>
+   <h2>Explore Sri Lanka</h2>
+   <p>Discover the beauty of our island.</p>
+  </div>
+  <div class="panel">
+   <h3>❤️ Favourite Places</h3>
+   <p id="favCount">0 saved places</p>
+   <button class="btn" onclick="go('saved')">View Favourites</button>
+  </div>
+  <div class="panel">
+   <h3>🌐 Language</h3>
+   <select onchange="document.getElementById('language').value=this.value;changeLanguage()">
+    <option value="en">English</option>
+    <option value="si">සිංහල</option>
+    <option value="ta">தமிழ்</option>
+   </select>
+  </div>
+  <div class="panel">
+   <h3>About</h3>
+   <p>Explore Sri Lanka – Your travel discovery guide.</p>
+   <p>Version 1.0</p>
+  </div>
+ </section>
+</div>
+
+<!-- DESTINATION DETAILS -->
+<div id="details">
+ <button class="close" onclick="hideDetails()">✕ Close</button>
+ <div style="clear:both;height:15px"></div>
+ <img id="detailImg" src="" alt="Destination">
+ <h1 id="detailName"></h1>
+ <p id="detailDesc"></p>
+ <div class="tip">
+  <b class="gold">💡 Travel Tip</b>
+  <p id="detailTip"></p>
+ </div>
+ <button class="btn" id="detailHeart" onclick="toggleCurrent()">🤍 Save Favourite</button>
+ <br><br>
+ <button class="btn" onclick="mapPlace()">📍 View on Google Maps</button>
+ <br><br>
+ <button class="btn secondary" onclick="webSearch('travel guide '+places[current].name+' Sri Lanka')">
+  More Travel Information
+ </button>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+ <button onclick="go('home')" id="navHome" class="active">🏠<br>Home</button>
+ <button onclick="go('explore')" id="navExplore">🗺️<br>Explore</button>
+ <button onclick="go('saved')" id="navSaved">❤️<br>Saved</button>
+ <button onclick="go('travel')" id="navTravel">🏨<br>Travel</button>
+ <button onclick="go('profile')" id="navProfile">👤<br>Profile</button>
+</nav>
+
+<footer>EXPLORE SRI LANKA 🇱🇰<br>Discover • Explore • Experience</footer>
+
+<script>
+
+const places=[
+{
+name:"Sigiriya",si:"සීගිරිය",ta:"சிகிரியா",
+category:"Heritage",emoji:"🏛️",
+desc:"Explore the ancient rock fortress, historic gardens and wonderful views of Sigiriya.",
+siDesc:"සීගිරියේ පෞරාණික පර්වත බලකොටුව, උද්‍යාන සහ සුන්දර දර්ශන ගවේෂණය කරන්න.",
+taDesc:"சிகிரியாவின் பழமையான பாறைக் கோட்டை மற்றும் அழகிய தோட்டங்களை ஆராயுங்கள்.",
+tip:"Visit early in the morning. Carry drinking water.",
+siTip:"උදෑසනින් යන්න. පානීය ජලය රැගෙන යන්න.",
+taTip:"காலையில் செல்லுங்கள். குடிநீர் எடுத்துச் செல்லுங்கள்.",
+map:"Sigiriya Sri Lanka",
+img:"https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=700"
+},
+{
+name:"Ella",si:"ඇල්ල",ta:"எல்ல",
+category:"Nature",emoji:"🌿",
+desc:"Discover green mountains, waterfalls and scenic railway journeys in Ella.",
+siDesc:"ඇල්ලේ හරිත කඳු, දිය ඇලි සහ සුන්දර දුම්රිය ගමන් අත්විඳින්න.",
+taDesc:"எல்லையின் மலைகள், நீர்வீழ்ச்சிகள் மற்றும் ரயில் பயணங்களை அனுபவியுங்கள்.",
+tip:"Carry a light jacket and check weather conditions.",
+siTip:"සැහැල්ලු ජැකට් එකක් රැගෙන කාලගුණය පරීක්ෂා කරන්න.",
+taTip:"ஒரு இலகுவான மேலாடையை எடுத்துச் செல்லுங்கள்.",
+map:"Ella Sri Lanka",
+img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700"
+},
+{
+name:"Nuwara Eliya",si:"නුවරඑළිය",ta:"நுவரெலியா",
+category:"Nature",emoji:"🍃",
+desc:"Explore tea plantations, gardens and the cool climate of the hill country.",
+siDesc:"තේ වතු, උද්‍යාන සහ කඳුකරයේ සිසිල් කාලගුණය අත්විඳින්න.",
+taDesc:"தேயிலைத் தோட்டங்கள் மற்றும் குளிர்ச்சியான மலைப்பகுதியை அனுபவியுங்கள்.",
+tip:"Bring warm clothing.",
+siTip:"උණුසුම් ඇඳුම් රැගෙන යන්න.",
+taTip:"குளிருக்கு ஏற்ற ஆடைகளை எடுத்துச் செல்லுங்கள்.",
+map:"Nuwara Eliya Sri Lanka",
+img:"https://images.unsplash.com/photo-1472396961693-142e6e269027?w=700"
+},
+{
+name:"Galle Fort",si:"ගාලු කොටුව",ta:"காலி கோட்டை",
+category:"Heritage",emoji:"🏰",
+desc:"Discover historic streets, colonial architecture and beautiful ocean views.",
+siDesc:"ඓතිහාසික වීදි, පැරණි ගෘහ නිර්මාණ සහ මුහුදු දර්ශන බලන්න.",
+taDesc:"வரலாற்று வீதிகள் மற்றும் கடல் காட்சிகளைப் பாருங்கள்.",
+tip:"Walk around the fort and enjoy the sunset.",
+siTip:"කොටුව වටා ඇවිදිමින් හිරු බැසීම නරඹන්න.",
+taTip:"கோட்டையைச் சுற்றி நடந்து சூரிய அஸ்தமனத்தை ரசிக்கவும்.",
+map:"Galle Fort Sri Lanka",
+img:"https://images.unsplash.com/photo-1519046904884-53103b34b206?w=700"
+},
+{
+name:"Mirissa",si:"මිරිස්ස",ta:"மிரிஸ்ஸ",
+category:"Beach",emoji:"🏖️",
+desc:"Enjoy sandy beaches, beautiful coastal scenery and ocean experiences.",
+siDesc:"වැලි සහිත වෙරළ, සුන්දර මුහුදු දර්ශන සහ සාගර අත්දැකීම් විඳින්න.",
+taDesc:"மணற்கரைகள் மற்றும் அழகிய கடற்கரை காட்சிகளை அனுபவியுங்கள்.",
+tip:"Follow local sea safety advice.",
+siTip:"මුහුදේ ආරක්ෂාව පිළිබඳ උපදෙස් පිළිපදින්න.",
+taTip:"கடல் பாதுகாப்பு அறிவுறுத்தல்களைப் பின்பற்றவும்.",
+map:"Mirissa Sri Lanka",
+img:"https://images.unsplash.com/photo-1507525428034-b723cf961d5e?w=700"
+},
+{
+name:"Yala",si:"යාල",ta:"யால",
+category:"Wildlife",emoji:"🐘",
+desc:"Explore wildlife, forests and nature in Yala National Park.",
+siDesc:"යාල ජාතික වනෝද්‍යානයේ වන සතුන්, වනාන්තර සහ සොබාදහම ගවේෂණය කරන්න.",
+taDesc:"யால தேசிய பூங்காவின் வனவிலங்குகள் மற்றும் இயற்கையை ஆராயுங்கள்.",
+tip:"Use an authorized safari guide and follow park rules.",
+siTip:"අවසර ලත් සෆාරි මඟපෙන්වන්නෙකු භාවිත කර උද්‍යාන නීති පිළිපදින්න.",
+taTip:"அங்கீகரிக்கப்பட்ட வழிகாட்டியைப் பயன்படுத்தி பூங்கா விதிகளைப் பின்பற்றவும்.",
+map:"Yala National Park Sri Lanka",
+img:"https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=700"
+},
+{
+name:"Kandy",si:"මහනුවර",ta:"கண்டி",
+category:"Heritage",emoji:"🛕",
+desc:"Discover the cultural heritage and scenic beauty of Kandy.",
+siDesc:"මහනුවර සංස්කෘතික උරුමය සහ සුන්දරත්වය ගවේෂණය කරන්න.",
+taDesc:"கண்டியின் கலாச்சார பாரம்பரியத்தை ஆராயுங்கள்.",
+tip:"Dress respectfully when visiting religious places.",
+siTip:"ආගමික ස්ථානවලට යන විට ගෞරවාන්විත ඇඳුම් අඳින්න.",
+taTip:"மத வழிபாட்டுத் தலங்களுக்கு மரியாதையான உடை அணியுங்கள்.",
+map:"Kandy Sri Lanka",
+img:"https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=700"
+},
+{
+name:"Anuradhapura",si:"අනුරාධපුරය",ta:"அனுராதபுரம்",
+category:"Heritage",emoji:"🏛️",
+desc:"Explore ancient stupas, archaeological sites and sacred heritage.",
+siDesc:"පෞරාණික දාගැබ්, පුරාවිද්‍යාත්මක ස්ථාන සහ පූජනීය උරුමය ගවේෂණය කරන්න.",
+taDesc:"பழமையான தூபிகள் மற்றும் வரலாற்று இடங்களை ஆராயுங்கள்.",
+tip:"Wear comfortable clothes and stay hydrated.",
+siTip:"සුවපහසු ඇඳුම් අඳින්න. ජලය පානය කරන්න.",
+taTip:"வசதியான ஆடைகளை அணிந்து நீர் அருந்துங்கள்.",
+map:"Anuradhapura Sri Lanka",
+img:"https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=700"
+},
+{
+name:"Polonnaruwa",si:"පොළොන්නරුව",ta:"பொலன்னறுவை",
+category:"Heritage",emoji:"🗿",
+desc:"Discover ancient ruins, historic monuments and cultural landmarks.",
+siDesc:"පෞරාණික නටබුන් සහ ඓතිහාසික ස්මාරක ගවේෂණය කරන්න.",
+taDesc:"பழமையான இடிபாடுகள் மற்றும் நினைவுச் சின்னங்களை ஆராயுங்கள்.",
+tip:"Plan enough time to explore the archaeological sites.",
+siTip:"පුරාවිද්‍යා ස්ථාන නැරඹීමට ප්‍රමාණවත් කාලයක් වෙන් කරන්න.",
+taTip:"வரலாற்று இடங்களைப் பார்வையிட போதுமான நேரம் ஒதுக்குங்கள்.",
+map:"Polonnaruwa Sri Lanka",
+img:"https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=700"
+},
+{
+name:"Arugam Bay",si:"ආරුගම්බේ",ta:"அருகம் குடா",
+category:"Beach",emoji:"🏄",
+desc:"Discover a popular coastal destination known for surfing and beaches.",
+siDesc:"සර්ෆින් සහ වෙරළ සඳහා ප්‍රසිද්ධ වෙරළබඩ ප්‍රදේශයක් ගවේෂණය කරන්න.",
+taDesc:"சர்ஃபிங் மற்றும் கடற்கரைகளுக்குப் பிரபலமான இடத்தை ஆராயுங்கள்.",
+tip:"Check local sea and surfing conditions.",
+siTip:"මුහුදු සහ සර්ෆින් තත්ත්වයන් පරීක්ෂා කරන්න.",
+taTip:"கடல் மற்றும் சர்ஃபிங் நிலைமைகளைச் சரிபார்க்கவும்.",
+map:"Arugam Bay Sri Lanka",
+img:"https://images.unsplash.com/photo-1507525428034-b723cf961d5e?w=700"
+},
+{
+name:"Horton Plains",si:"හෝර්ටන් තැන්න",ta:"ஹோர்டன் சமவெளி",
+category:"Nature",emoji:"🌳",
+desc:"Explore highland grasslands, nature trails and scenic viewpoints.",
+siDesc:"කඳුකර තණබිම්, ස්වභාවික මංපෙත් සහ දර්ශනීය ස්ථාන ගවේෂණය කරන්න.",
+taDesc:"மலைப்பகுதி புல்வெளிகள் மற்றும் இயற்கை பாதைகளை ஆராயுங்கள்.",
+tip:"Start early and follow national park instructions.",
+siTip:"උදෑසනින් ගමන අරඹා ජාතික වනෝද්‍යාන උපදෙස් පිළිපදින්න.",
+taTip:"காலையில் புறப்பட்டு பூங்கா அறிவுறுத்தல்களைப் பின்பற்றவும்.",
+map:"Horton Plains Sri Lanka",
+img:"https://images.unsplash.com/photo-1472396961693-142e6e269027?w=700"
+},
+{
+name:"Trincomalee",si:"ත්‍රිකුණාමලය",ta:"திருகோணமலை",
+category:"Beach",emoji:"🌊",
+desc:"Discover beautiful beaches, coastal scenery and historic landmarks.",
+siDesc:"සුන්දර වෙරළ, මුහුදු දර්ශන සහ ඓතිහාසික ස්ථාන ගවේෂණය කරන්න.",
+taDesc:"அழகிய கடற்கரைகள் மற்றும் வரலாற்று இடங்களை ஆராயுங்கள்.",
+tip:"Check local weather and sea conditions before activities.",
+siTip:"ක්‍රියාකාරකම්වලට පෙර කාලගුණය සහ මුහුදු තත්ත්වය පරීක්ෂා කරන්න.",
+taTip:"செயல்பாடுகளுக்கு முன் வானிலை மற்றும் கடல் நிலையைச் சரிபார்க்கவும்.",
+map:"Trincomalee Sri Lanka",
+img:"https://images.unsplash.com/photo-1507525428034-b723cf961d5e?w=700"
+}
+];
+
+let language="en";
+let category="All";
+let current=0;
+let favourites=[];
+
+try{
+ favourites=JSON.parse(localStorage.getItem("ESL_favourites")||"[]");
+}catch(e){favourites=[]}
+
+const translations={
+ en:{
+  tagline:"Discover the Pearl of the Indian Ocean",
+  hero:"Discover Paradise.",desc:"Explore beautiful places and adventures.",
+  popular:"✨ Popular Destinations",explore:"🗺️ Explore Sri Lanka",
+  saved:"❤️ My Favourite Places",travel:"🏨 Travel & Stay",
+  profile:"👤 My Profile",empty:"No Favourite Places Yet",
+  save:"🤍 Save Favourite",remove:"❤️ Remove Favourite",
+  categories:["All","Nature","Beach","Heritage","Wildlife"],
+  home:"Home",exploreNav:"Explore",savedNav:"Saved",
+  travelNav:"Travel",profileNav:"Profile"
+ },
+ si:{
+  tagline:"ඉන්දියන් සාගරයේ මුතු ඇටය සොයා යමු",
+  hero:"පාරාදීසය සොයා යමු.",desc:"ලස්සන ස්ථාන සහ අත්දැකීම් ගවේෂණය කරන්න.",
+  popular:"✨ ජනප්‍රිය සංචාරක ස්ථාන",explore:"🗺️ ශ්‍රී ලංකාව ගවේෂණය",
+  saved:"❤️ මගේ ප්‍රියතම ස්ථාන",travel:"🏨 සංචාර සහ නවාතැන්",
+  profile:"👤 මගේ ගිණුම",empty:"තවම ප්‍රියතම ස්ථාන නැහැ",
+  save:"🤍 Save කරන්න",remove:"❤️ ඉවත් කරන්න",
+  categories:["සියල්ල","සොබාදහම","වෙරළ","උරුමය","වනජීවී"],
+  home:"මුල් පිටුව",exploreNav:"ගවේෂණය",savedNav:"ප්‍රියතම",
+  travelNav:"සංචාර",profileNav:"ගිණුම"
+ },
+ ta:{
+  tagline:"இந்தியப் பெருங்கடலின் முத்தை கண்டறியுங்கள்",
+  hero:"சொர்க்கத்தை கண்டறியுங்கள்.",desc:"அழகான இடங்களையும் அனுபவங்களையும் ஆராயுங்கள்.",
+  popular:"✨ பிரபலமான இடங்கள்",explore:"🗺️ இலங்கையை ஆராயுங்கள்",
+  saved:"❤️ பிடித்த இடங்கள்",travel:"🏨 பயணம் மற்றும் தங்குமிடம்",
+  profile:"👤 எனது சுயவிவரம்",empty:"பிடித்த இடங்கள் இல்லை",
+  save:"🤍 சேமிக்கவும்",remove:"❤️ நீக்கவும்",
+  categories:["அனைத்தும்","இயற்கை","கடற்கரை","பாரம்பரியம்","வனவிலங்கு"],
+  home:"முகப்பு",exploreNav:"ஆராயுங்கள்",savedNav:"சேமித்தவை",
+  travelNav:"பயணம்",profileNav:"சுயவிவரம்"
+ }
+};
+
+function nameOf(p){
+ return language==="si"?p.si:language==="ta"?p.ta:p.name;
+}
+function descOf(p){
+ return language==="si"?p.siDesc:language==="ta"?p.taDesc:p.desc;
+}
+function tipOf(p){
+ return language==="si"?p.siTip:language==="ta"?p.taTip:p.tip;
+}
+function isSaved(i){return favourites.includes(i)}
+
+function saveData(){
+ try{localStorage.setItem("ESL_favourites",JSON.stringify(favourites))}
+ catch(e){alert("Storage is unavailable in this preview.")}
+}
+
+function cardHTML(p,i){
+ return `<div class="card">
+ <img src="${p.img}" alt="${nameOf(p)}" loading="lazy">
+ <div class="info">
+ <h3>${p.emoji} ${nameOf(p)}</h3>
+ <p>${descOf(p)}</p>
+ <div class="actions">
+ <button class="smallBtn" onclick="show(${i})">Details →</button>
+ <button class="smallBtn heart" onclick="toggle(${i})">${isSaved(i)?"❤️":"🤍"}</button>
+ </div></div></div>`;
+}
+
+function renderHome(){
+ let q=document.getElementById("homeSearch").value.toLowerCase();
+ document.getElementById("homeGrid").innerHTML=places
+ .map((p,i)=>({p,i}))
+ .filter(x=>x.p.name.toLowerCase().includes(q)||x.p.si.includes(q))
+ .slice(0,4)
+ .map(x=>cardHTML(x.p,x.i)).join("");
+}
+
+function homeSearch(){
+ go("explore");
+ document.getElementById("search").value=
+ document.getElementById("homeSearch").value;
+ renderExplore();
+}
+
+function renderExplore(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let items=places.map((p,i)=>({p,i})).filter(x=>{
+ let matches=x.p.name.toLowerCase().includes(q)||x.p.si.includes(q)||x.p.ta.includes(q);
+ let categories=["සියල්ල","සොබාදහම","වෙරළ","උරුමය","වනජීවී"];
+ let translated=["All","Nature","Beach","Heritage","Wildlife"];
+ let selected=translations[language].categories.indexOf(category);
+ let actualCategory=translated[selected]||category;
+ return matches&&(category==="All"||categories.includes(category)&&x.p.category===actualCategory||x.p.category===category);
+ });
+ document.getElementById("exploreGrid").innerHTML=
+ items.map(x=>cardHTML(x.p,x.i)).join("")||
+ '<div class="empty">No places found.</div>';
+}
+
+function renderSaved(){
+ let items=favourites.filter(i=>places[i]);
+ document.getElementById("savedGrid").innerHTML=
+ items.map(i=>cardHTML(places[i],i)).join("");
+ document.getElementById("empty").style.display=items.length?"none":"block";
+ document.getElementById("empty").querySelector("h3").textContent=translations[language].empty;
+ document.getElementById("favCount").textContent=items.length+" saved places";
+}
+
+function toggle(i){
+ if(isSaved(i))favourites=favourites.filter(x=>x!==i);
+ else favourites.push(i);
+ saveData();
+ renderAll();
+ if(document.getElementById("details").style.display==="block"&&current===i)updateHeart();
+}
+
+function show(i){
+ current=i;
+ let p=places[i];
+ document.getElementById("detailImg").src=p.img;
+ document.getElementById("detailName").textContent=nameOf(p)+" "+p.emoji;
+ document.getElementById("detailDesc").tex
